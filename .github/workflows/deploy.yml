@@ -49,7 +49,7 @@ jobs:
               dtiq)     url="https://dtiq-backend-brh256rixq-uc.a.run.app" ;;
               qwilt)    url="https://qwilt-backend-kdgob74hbq-uc.a.run.app" ;;
               welink)   url="https://welink-backend-hzmsjnjafa-uc.a.run.app" ;;
-              element8) url="https://element8-backend-rrqpammrwq-uc.a.run.app" ;;
+              element8) url="https://api-4xny.apps.entbox.ai" ;;
               packetfabric) url="https://crm-backend-packetfabric-wdgqliu5ca-uc.a.run.app" ;;
               *)        url=$(gcloud run services describe crm-backend-${company} \
                           --region $REGION --format 'value(status.url)' 2>/dev/null || echo "") ;;
