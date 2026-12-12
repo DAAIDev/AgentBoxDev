@@ -41,10 +41,10 @@ jobs:
         id: crm_urls
         run: |
           # Migrated tenants now serve from isolated GCP projects (entbox-crm-*),
-          # so their URLs are pinned here. PacketFabric is pinned to its pf-crm-490422 backend (stale agentbox-485618 duplicate being decommissioned, F-108); only dev stays on agentbox-485618
+          # so their URLs are pinned here. PacketFabric is pinned to its pf-crm-490422 backend (stale agentbox-485618 duplicate being decommissioned, F-108); the old dev instance was retired in 2026-12
           # and are still resolved dynamically. Old crm-backend-{dtiq,qwilt,welink,element8}
           # services are being decommissioned — do NOT resolve them here.
-          for company in dtiq packetfabric element8 qwilt welink dev; do
+          for company in dtiq packetfabric element8 qwilt welink; do
             case "$company" in
               dtiq)     url="https://dtiq-backend-brh256rixq-uc.a.run.app" ;;
               qwilt)    url="https://qwilt-backend-kdgob74hbq-uc.a.run.app" ;;
@@ -84,7 +84,6 @@ jobs:
               CRM_KEY_ELEMENT8=element8-api-key:latest,\
               CRM_KEY_QWILT=qwilt-api-key:latest,\
               CRM_KEY_WELINK=welink-api-key:latest,\
-              CRM_KEY_DEV=dev-api-key:latest,\
               GITHUB_TOKEN=mcp-github-token:latest,\
               FIREBASE_PROJECT_ID=mcp-firebase-project-id:latest,\
               FIREBASE_CLIENT_EMAIL=mcp-firebase-client-email:latest,\
@@ -95,13 +94,12 @@ jobs:
               NODE_ENV=production;\
               MCP_AUTH_ENFORCE=true;\
               GCS_BUCKET=mcp-documents-agentbox;\
-              CRM_INSTANCES=dtiq,packetfabric,element8,qwilt,welink,dev;\
+              CRM_INSTANCES=dtiq,packetfabric,element8,qwilt,welink;\
               CRM_URL_DTIQ=${{ steps.crm_urls.outputs.CRM_URL_DTIQ }};\
               CRM_URL_PACKETFABRIC=${{ steps.crm_urls.outputs.CRM_URL_PACKETFABRIC }};\
               CRM_URL_ELEMENT8=${{ steps.crm_urls.outputs.CRM_URL_ELEMENT8 }};\
               CRM_URL_QWILT=${{ steps.crm_urls.outputs.CRM_URL_QWILT }};\
-              CRM_URL_WELINK=${{ steps.crm_urls.outputs.CRM_URL_WELINK }};\
-              CRM_URL_DEV=${{ steps.crm_urls.outputs.CRM_URL_DEV }}"
+              CRM_URL_WELINK=${{ steps.crm_urls.outputs.CRM_URL_WELINK }}"
 
       - name: Show service URL
         run: |

@@ -126,7 +126,6 @@ const TENANT_SERVICE_MAP = {
   element8: 'crm-backend-element8',
   qwilt: 'crm-backend-qwilt',
   welink: 'crm-backend-welink',
-  dev: 'crm-backend-dev',
 };
 
 let gcpAuth = null;
@@ -182,7 +181,7 @@ function extractLogMessage(entry) {
 }
 
 // ============ CRM INSTANCE CONFIG ============
-const CRM_COMPANIES = (process.env.CRM_INSTANCES || 'dtiq,packetfabric,element8,qwilt,welink,dev').split(',');
+const CRM_COMPANIES = (process.env.CRM_INSTANCES || 'dtiq,packetfabric,element8,qwilt,welink').split(',');
 
 function getCRMConfig(company) {
   const key = company.toUpperCase().replace(/-/g, '_');
@@ -3251,7 +3250,7 @@ app.get('/api/github/repos', async (req, res) => {
 //
 // See: chat-feedback-mcp-sync-plan.md
 
-const VALID_TENANTS = new Set(['dtiq', 'qwilt', 'packetfabric', 'welink', 'element8', 'dev']);
+const VALID_TENANTS = new Set(['dtiq', 'qwilt', 'packetfabric', 'welink', 'element8']);
 
 function getWebhookSecret(tenant) {
   return process.env[`MCP_WEBHOOK_SECRET_${tenant.toUpperCase()}`];
